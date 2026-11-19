@@ -6,6 +6,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OrderTrackingController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\NewsController;
@@ -29,6 +30,8 @@ Route::delete('/gio-hang/items/{cartItem}', [CartController::class, 'destroy'])-
 Route::get('/thanh-toan', [CheckoutController::class, 'show'])->name('checkout.show');
 Route::post('/thanh-toan', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('/thanh-toan/thanh-cong', [CheckoutController::class, 'success'])->name('checkout.success');
+Route::get('/tra-cuu-don-hang', [OrderTrackingController::class, 'show'])->name('orders.track');
+Route::post('/tra-cuu-don-hang', [OrderTrackingController::class, 'lookup'])->middleware('throttle:10,1')->name('orders.track.lookup');
 Route::get('/gioi-thieu', [PageController::class, 'about'])->name('about');
 Route::get('/tin-tuc', [NewsController::class, 'index'])->name('news.index');
 Route::get('/tin-tuc/{post:slug}', [NewsController::class, 'show'])->name('news.show');

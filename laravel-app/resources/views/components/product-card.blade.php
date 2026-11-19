@@ -29,11 +29,12 @@
         </div>
         <div class="card-purchase-actions">
             <a class="card-add-cart-btn card-view-product" href="{{ route('products.show', ['product' => $product->slug]) }}">Chi tiết</a>
-            <form action="{{ route('cart.store') }}" method="post" data-cart-add>
+            <form action="{{ route('cart.store') }}" method="post" data-cart-add data-cart-add-async>
                 @csrf
                 <input type="hidden" name="product_id" value="{{ $product->product_id }}">
                 <input type="hidden" name="quantity" value="1">
                 <button class="card-add-cart-btn" type="submit" @disabled($product->stock_quantity < 1)>Thêm giỏ</button>
+                <span class="cart-add-feedback" data-cart-add-feedback role="status" aria-live="polite"></span>
             </form>
         </div>
     </div>

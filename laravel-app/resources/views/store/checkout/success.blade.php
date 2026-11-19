@@ -10,7 +10,10 @@
         <h1>Cảm ơn bạn đã đặt hàng</h1>
         <p>Mã đơn hàng <strong>{{ $order->order_code }}</strong></p>
         <div class="checkout-success-totals"><span>Tổng thanh toán</span><strong>{{ number_format((float) $order->total_amount, 0, ',', '.') }} đ</strong><span>Phương thức: {{ $order->payment_method === 'cod' ? 'Thanh toán khi nhận hàng' : 'Chuyển khoản ngân hàng' }}</span></div>
-        <a href="{{ route('home') }}" class="shop-button">Tiếp tục mua sắm</a>
+        <div class="checkout-success-actions">
+            <a href="{{ route('orders.track', ['order_code' => $order->order_code]) }}" class="shop-button shop-button-secondary">Tra cứu đơn hàng</a>
+            <a href="{{ route('home') }}" class="shop-button">Tiếp tục mua sắm</a>
+        </div>
     </section>
 </main>
 @endsection

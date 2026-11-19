@@ -194,13 +194,16 @@ class ExampleTest extends TestCase
             ->assertOk()
             ->assertSee('Danh mục sản phẩm')
             ->assertSee('iPhone 15')
-            ->assertSee('Máy tính');
+            ->assertSee('Máy tính')
+            ->assertSee(route('categories.show', ['category' => 'phone']), false)
+            ->assertSee(route('categories.show', ['category' => 'computer']), false);
     }
 
     public function test_category_page_filters_products_and_supports_sorting(): void
     {
         $this->get('/danh-muc/phone?sort=price-asc')
             ->assertOk()
+            ->assertSee('name="category" value="phone"', false)
             ->assertSee('iPhone 15')
             ->assertDontSee('MacBook Air');
     }
@@ -328,6 +331,46 @@ class ExampleTest extends TestCase
         $this->assertDatabaseMissing('cart_items', ['cart_item_id' => $cartItem->cart_item_id]);
     }
 
+    public function test_ajax_cart_add_returns_the_updated_count_and_drawer_content(): void
+    {
+        $this->postJson('/gio-hang/items', ['product_id' => 1, 'quantity' => 1])
+            ->assertOk()
+            ->assertJsonPath('cart_count', 1);
+
+        $response = $this->postJson('/gio-hang/items', ['product_id' => 1, 'quantity' => 1]);
+        $response->assertOk()->assertJsonPath('cart_count', 2);
+        $this->assertStringContainsString('2 × 29.990.000 đ', $response->json('drawer_content'));
+        $this->assertDatabaseHas('cart_items', ['product_id' => 1, 'quantity' => 2]);
+    }
+
+    public function test_ajax_cart_remove_updates_count_and_empty_drawer_content(): void
+    {
+        $this->postJson('/gio-hang/items', ['product_id' => 1, 'quantity' => 1]);
+        $cartItem = DB::table('cart_items')->first();
+
+        $response = $this->deleteJson('/gio-hang/items/' . $cartItem->cart_item_id);
+        $response->assertOk()->assertJsonPath('cart_count', 0);
+        $this->assertStringContainsString('Giỏ hàng đang trống', $response->json('drawer_content'));
+        $this->assertDatabaseMissing('cart_items', ['cart_item_id' => $cartItem->cart_item_id]);
+    }
+
+    public function test_ajax_cart_quantity_update_returns_updated_drawer_and_enforces_stock(): void
+    {
+        $this->postJson('/gio-hang/items', ['product_id' => 1, 'quantity' => 1]);
+        $cartItem = DB::table('cart_items')->first();
+
+        $response = $this->patchJson('/gio-hang/items/' . $cartItem->cart_item_id, ['quantity' => 3]);
+        $response
+            ->assertOk()
+            ->assertJsonPath('cart_count', 3);
+        $this->assertStringContainsString('value="3"', $response->json('drawer_content'));
+        $this->assertDatabaseHas('cart_items', ['cart_item_id' => $cartItem->cart_item_id, 'quantity' => 3]);
+
+        $this->patchJson('/gio-hang/items/' . $cartItem->cart_item_id, ['quantity' => 11])
+            ->assertUnprocessable();
+        $this->assertDatabaseHas('cart_items', ['cart_item_id' => $cartItem->cart_item_id, 'quantity' => 3]);
+    }
+
     public function test_checkout_creates_order_payment_and_decrements_stock(): void
     {
         $this->post('/gio-hang/items', ['product_id' => 1, 'quantity' => 2]);
@@ -349,7 +392,18 @@ class ExampleTest extends TestCase
         $this->assertDatabaseHas('payments', ['order_id' => $order->order_id, 'method' => 'cod', 'payment_status' => 'pending']);
         $this->assertDatabaseHas('products', ['product_id' => 1, 'stock_quantity' => 8]);
         $this->assertDatabaseHas('carts', ['status' => 'converted']);
-        $this->get('/thanh-toan/thanh-cong')->assertOk()->assertSee($order->order_code);
+        $this->get('/thanh-toan/thanh-cong')
+            ->assertOk()
+            ->assertSee($order->order_code)
+            ->assertSee(route('orders.track', ['order_code' => $order->order_code]), false);
+        $this->post('/tra-cuu-don-hang', [
+            'order_code' => $order->order_code,
+            'receiver_phone' => '0901234567',
+        ])->assertOk()->assertSee('Đã đặt hàng')->assertSee('iPhone 15');
+        $this->post('/tra-cuu-don-hang', [
+            'order_code' => $order->order_code,
+            'receiver_phone' => '0900000000',
+        ])->assertOk()->assertSee('Không tìm thấy đơn hàng phù hợp.');
     }
 
     public function test_checkout_rejects_insufficient_stock_without_creating_order(): void

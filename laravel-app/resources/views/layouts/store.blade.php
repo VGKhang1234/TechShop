@@ -13,7 +13,14 @@
     <link rel="stylesheet" href="{{ asset('css/store.css') }}">
 </head>
 <body>
-    @php($headerCartCount = app(\App\Services\CartService::class)->itemCount())
+    @php($headerCart = app(\App\Services\CartService::class)->currentCart(false))
+    @php($headerCartItems = $headerCart?->items ?? collect())
+    @php($headerCartCount = $headerCartItems->sum('quantity'))
+    @php($headerCartSubtotal = $headerCartItems->sum(fn ($item) => (float) $item->product->price * $item->quantity))
+    @php($categoryRoute = request()->route('category'))
+    @php($selectedCategory = $categories->firstWhere('slug', $categoryRoute instanceof \App\Models\Category ? $categoryRoute->slug : $categoryRoute))
+    @php($selectedCategorySlug = $selectedCategory?->slug ?? 'popular')
+    @php($selectedCategoryName = $selectedCategory?->category_name ?? 'Tất cả sản phẩm')
     <div class="announcement-bar">
         <div class="container">
             <span>Đặt hàng trực tuyến gọi cho chúng tôi <strong>0313728397</strong></span>
@@ -24,16 +31,25 @@
     <header class="main-header">
         <div class="container">
             <a href="{{ route('home') }}" class="logo"><span class="logo-icon">⚡</span><span>E-Tech</span></a>
-            <form class="header-search" action="{{ route('categories.show', ['category' => 'popular']) }}" method="get" data-category-base="{{ url('/danh-muc') }}">
-                <select aria-label="Danh mục tìm kiếm" name="category">
-                    <option value="popular">Tất cả sản phẩm</option>
+            <form class="header-search" action="{{ route('categories.show', ['category' => $selectedCategorySlug]) }}" method="get" data-category-base="{{ url('/danh-muc') }}">
+                <div class="header-category-picker" data-category-picker>
+                    <input type="hidden" name="category" value="{{ $selectedCategorySlug }}">
+                    <details class="header-category-dropdown">
+                        <summary class="header-category-trigger">
+                            <span>{{ $selectedCategoryName }}</span>
+                            <svg aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                        </summary>
+                        <nav class="header-category-options" aria-label="Danh mục tìm kiếm">
+                            <a href="{{ route('categories.show', ['category' => 'popular']) }}" data-category-link @if ($selectedCategorySlug === 'popular') aria-current="page" @endif>Tất cả sản phẩm</a>
                     @foreach ($categories as $navCategory)
                         @if ($navCategory->slug !== 'popular')
-                            <option value="{{ $navCategory->slug }}">{{ $navCategory->category_name }}</option>
+                                <a href="{{ route('categories.show', ['category' => $navCategory->slug]) }}" data-category-link @if ($selectedCategorySlug === $navCategory->slug) aria-current="page" @endif>{{ $navCategory->category_name }}</a>
                         @endif
                     @endforeach
-                </select>
-                <input type="search" name="q" placeholder="Tìm kiếm sản phẩm công nghệ..." aria-label="Tìm kiếm">
+                        </nav>
+                    </details>
+                </div>
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Tìm kiếm sản phẩm công nghệ..." aria-label="Tìm kiếm">
                 <button type="submit" aria-label="Tìm kiếm">⌕</button>
             </form>
             <div class="header-actions">
@@ -47,11 +63,27 @@
                 @else
                     <a href="{{ route('login') }}" class="action-btn"><span class="action-title">Tài khoản</span></a>
                 @endauth
-                <a href="{{ route('cart.index') }}" class="action-btn header-cart-link"><span class="action-title">Giỏ hàng</span><span class="badge" data-cart-count>{{ $headerCartCount }}</span></a>
+                <a href="{{ route('cart.index') }}" class="action-btn header-cart-link" data-cart-drawer-open aria-haspopup="dialog" aria-controls="cartDrawer" aria-expanded="false"><span class="action-title">Giỏ hàng</span><span class="badge" data-cart-count aria-live="polite" aria-atomic="true">{{ $headerCartCount }}</span></a>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Mở menu">☰</button>
             </div>
         </div>
     </header>
+    <div class="cart-drawer" id="cartDrawer" aria-hidden="true" hidden>
+        <button class="cart-drawer-backdrop" type="button" data-cart-drawer-close aria-label="Đóng giỏ hàng"></button>
+        <aside class="cart-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" tabindex="-1">
+            <header class="cart-drawer-header">
+                <div>
+                    <h2 id="cartDrawerTitle">Giỏ hàng của bạn</h2>
+                    <p><span data-cart-drawer-count>{{ $headerCartCount }}</span> sản phẩm</p>
+                </div>
+                <button class="cart-drawer-close" type="button" data-cart-drawer-close aria-label="Đóng giỏ hàng">×</button>
+            </header>
+            <div id="cartDrawerFeedback" class="store-notice store-notice-error cart-drawer-feedback" role="alert" hidden></div>
+            <div id="cartDrawerContent">
+                @include('store.cart.drawer-content', ['items' => $headerCartItems, 'subtotal' => $headerCartSubtotal])
+            </div>
+        </aside>
+    </div>
     <nav class="nav-bar">
         <div class="container">
             <div class="nav-links" id="navLinks">
@@ -88,7 +120,7 @@
                         <li><a href="{{ route('categories.show', ['category' => $footerCategory->slug]) }}">{{ $footerCategory->category_name }}</a></li>
                     @endforeach
                 </ul></div>
-                <div><h3 class="footer-col-title">Hỗ trợ khách hàng</h3><p>Hotline: 0313728397</p><p>Email: info@themona.global</p></div>
+                <div><h3 class="footer-col-title">Hỗ trợ khách hàng</h3><p>Hotline: 0313728397</p><p>Email: info@themona.global</p><p><a href="{{ route('orders.track') }}">Tra cứu đơn hàng</a></p></div>
                 <div><h3 class="footer-col-title">Thông tin</h3><ul class="footer-menu"><li><a href="{{ route('about') }}">Giới thiệu</a></li><li><a href="{{ route('news.index') }}">Tin tức</a></li><li><a href="{{ route('contact.create') }}">Liên hệ</a></li></ul></div>
             </div>
             <div class="footer-bottom"><span>© {{ date('Y') }} E-Tech Store</span><span>Chính sách bảo mật | Điều khoản dịch vụ</span></div>
