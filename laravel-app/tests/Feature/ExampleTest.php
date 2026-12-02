@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
-use App\Models\User;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -195,8 +195,22 @@ class ExampleTest extends TestCase
             ->assertSee('Danh mục sản phẩm')
             ->assertSee('iPhone 15')
             ->assertSee('Máy tính')
+            ->assertSee('Hot Deals')
+            ->assertSee(route('hot-deals'), false)
             ->assertSee(route('categories.show', ['category' => 'phone']), false)
             ->assertSee(route('categories.show', ['category' => 'computer']), false);
+    }
+
+    public function test_hot_deals_page_only_shows_discounted_products(): void
+    {
+        $this->insertProduct(1, 'regular-phone', 'Regular Phone', 1000000, 1);
+        DB::table('products')->where('slug', 'regular-phone')->update(['old_price' => 1000000]);
+
+        $this->get(route('hot-deals'))
+            ->assertOk()
+            ->assertSee('Hot Deals')
+            ->assertSee('iPhone 15')
+            ->assertDontSee('Regular Phone');
     }
 
     public function test_category_page_filters_products_and_supports_sorting(): void
@@ -323,11 +337,11 @@ class ExampleTest extends TestCase
         $cartItem = DB::table('cart_items')->first();
         $this->assertSame(2, (int) $cartItem->quantity);
 
-        $this->patch('/gio-hang/items/' . $cartItem->cart_item_id, ['quantity' => 3])
+        $this->patch('/gio-hang/items/'.$cartItem->cart_item_id, ['quantity' => 3])
             ->assertRedirect('/gio-hang');
         $this->assertDatabaseHas('cart_items', ['cart_item_id' => $cartItem->cart_item_id, 'quantity' => 3]);
 
-        $this->delete('/gio-hang/items/' . $cartItem->cart_item_id)->assertRedirect('/gio-hang');
+        $this->delete('/gio-hang/items/'.$cartItem->cart_item_id)->assertRedirect('/gio-hang');
         $this->assertDatabaseMissing('cart_items', ['cart_item_id' => $cartItem->cart_item_id]);
     }
 
@@ -348,7 +362,7 @@ class ExampleTest extends TestCase
         $this->postJson('/gio-hang/items', ['product_id' => 1, 'quantity' => 1]);
         $cartItem = DB::table('cart_items')->first();
 
-        $response = $this->deleteJson('/gio-hang/items/' . $cartItem->cart_item_id);
+        $response = $this->deleteJson('/gio-hang/items/'.$cartItem->cart_item_id);
         $response->assertOk()->assertJsonPath('cart_count', 0);
         $this->assertStringContainsString('Giỏ hàng đang trống', $response->json('drawer_content'));
         $this->assertDatabaseMissing('cart_items', ['cart_item_id' => $cartItem->cart_item_id]);
@@ -359,14 +373,14 @@ class ExampleTest extends TestCase
         $this->postJson('/gio-hang/items', ['product_id' => 1, 'quantity' => 1]);
         $cartItem = DB::table('cart_items')->first();
 
-        $response = $this->patchJson('/gio-hang/items/' . $cartItem->cart_item_id, ['quantity' => 3]);
+        $response = $this->patchJson('/gio-hang/items/'.$cartItem->cart_item_id, ['quantity' => 3]);
         $response
             ->assertOk()
             ->assertJsonPath('cart_count', 3);
         $this->assertStringContainsString('value="3"', $response->json('drawer_content'));
         $this->assertDatabaseHas('cart_items', ['cart_item_id' => $cartItem->cart_item_id, 'quantity' => 3]);
 
-        $this->patchJson('/gio-hang/items/' . $cartItem->cart_item_id, ['quantity' => 11])
+        $this->patchJson('/gio-hang/items/'.$cartItem->cart_item_id, ['quantity' => 11])
             ->assertUnprocessable();
         $this->assertDatabaseHas('cart_items', ['cart_item_id' => $cartItem->cart_item_id, 'quantity' => 3]);
     }
@@ -454,7 +468,7 @@ class ExampleTest extends TestCase
     public function test_guest_cart_is_merged_into_user_cart_after_login(): void
     {
         DB::table('users')->insert([
-            'name' => 'Khách E-Tech',
+            'name' => 'Khách K-Tech',
             'email' => 'cart-user@example.com',
             'password_hash' => Hash::make('StrongPass123'),
             'role' => 'customer',
@@ -503,7 +517,7 @@ class ExampleTest extends TestCase
     public function test_admin_dashboard_and_catalog_pages_load_for_admin(): void
     {
         DB::table('users')->insert([
-            'name' => 'Admin E-Tech',
+            'name' => 'Admin K-Tech',
             'email' => 'admin@example.com',
             'password_hash' => Hash::make('StrongPass123'),
             'role' => 'admin',
@@ -523,7 +537,7 @@ class ExampleTest extends TestCase
     public function test_admin_can_create_update_and_delete_products_and_categories(): void
     {
         DB::table('users')->insert([
-            'name' => 'Admin E-Tech',
+            'name' => 'Admin K-Tech',
             'email' => 'catalog-admin@example.com',
             'password_hash' => Hash::make('StrongPass123'),
             'role' => 'admin',
@@ -555,15 +569,15 @@ class ExampleTest extends TestCase
         $this->assertDatabaseHas('products', ['product_id' => $productId, 'slug' => 'smart-home-hub']);
         $this->assertDatabaseHas('product_images', ['product_id' => $productId, 'is_primary' => 1]);
 
-        $this->from('/admin/categories')->delete('/admin/categories/' . $categoryId)
+        $this->from('/admin/categories')->delete('/admin/categories/'.$categoryId)
             ->assertRedirect('/admin/categories')->assertSessionHasErrors('delete');
-        $this->put('/admin/categories/' . $categoryId, [
+        $this->put('/admin/categories/'.$categoryId, [
             'category_name' => 'Thiết bị gia đình thông minh',
             'description' => 'Danh mục đã được cập nhật.',
         ])->assertRedirect('/admin/categories');
         $this->assertDatabaseHas('categories', ['category_id' => $categoryId, 'slug' => 'thiet-bi-gia-dinh-thong-minh']);
 
-        $this->put('/admin/products/' . $productId, [
+        $this->put('/admin/products/'.$productId, [
             'product_name' => 'Smart Home Hub V2',
             'sku' => 'HOME-HUB-01',
             'category_id' => $categoryId,
@@ -576,16 +590,16 @@ class ExampleTest extends TestCase
         ])->assertRedirect('/admin/products');
         $this->assertDatabaseHas('products', ['product_id' => $productId, 'status' => 'out_of_stock', 'price' => 1350000]);
 
-        $this->delete('/admin/products/' . $productId)->assertRedirect('/admin/products');
+        $this->delete('/admin/products/'.$productId)->assertRedirect('/admin/products');
         $this->assertDatabaseMissing('products', ['product_id' => $productId]);
-        $this->delete('/admin/categories/' . $categoryId)->assertRedirect('/admin/categories');
+        $this->delete('/admin/categories/'.$categoryId)->assertRedirect('/admin/categories');
         $this->assertDatabaseMissing('categories', ['category_id' => $categoryId]);
     }
 
     public function test_admin_can_advance_and_cancel_orders_with_inventory_restore(): void
     {
         DB::table('users')->insert([
-            'name' => 'Admin E-Tech', 'email' => 'orders-admin@example.com',
+            'name' => 'Admin K-Tech', 'email' => 'orders-admin@example.com',
             'password_hash' => Hash::make('StrongPass123'), 'role' => 'admin', 'status' => 'active',
             'created_at' => now(), 'updated_at' => now(),
         ]);
@@ -605,8 +619,8 @@ class ExampleTest extends TestCase
         DB::table('products')->where('product_id', 1)->update(['stock_quantity' => 8]);
 
         $this->get('/admin/orders')->assertOk()->assertSee('ET-TEST-001');
-        $this->patch('/admin/orders/' . $orderId . '/status', ['order_status' => 'confirmed'])->assertRedirect('/admin/orders');
-        $this->patch('/admin/orders/' . $orderId . '/status', ['order_status' => 'cancelled'])->assertRedirect('/admin/orders');
+        $this->patch('/admin/orders/'.$orderId.'/status', ['order_status' => 'confirmed'])->assertRedirect('/admin/orders');
+        $this->patch('/admin/orders/'.$orderId.'/status', ['order_status' => 'cancelled'])->assertRedirect('/admin/orders');
 
         $this->assertDatabaseHas('orders', ['order_id' => $orderId, 'order_status' => 'cancelled']);
         $this->assertDatabaseHas('products', ['product_id' => 1, 'stock_quantity' => 10]);
@@ -616,7 +630,7 @@ class ExampleTest extends TestCase
     public function test_admin_can_create_update_and_delete_vouchers(): void
     {
         DB::table('users')->insert([
-            'name' => 'Admin E-Tech', 'email' => 'vouchers-admin@example.com',
+            'name' => 'Admin K-Tech', 'email' => 'vouchers-admin@example.com',
             'password_hash' => Hash::make('StrongPass123'), 'role' => 'admin', 'status' => 'active',
             'created_at' => now(), 'updated_at' => now(),
         ]);
@@ -632,21 +646,21 @@ class ExampleTest extends TestCase
         $voucherId = (int) DB::table('vouchers')->where('code', 'SUMMER15')->value('voucher_id');
         $this->assertGreaterThan(0, $voucherId);
         $this->get('/admin/vouchers')->assertOk()->assertSee('SUMMER15');
-        $this->put('/admin/vouchers/' . $voucherId, [
+        $this->put('/admin/vouchers/'.$voucherId, [
             'code' => 'SUMMER15', 'description' => 'Đã chỉnh sửa', 'discount_type' => 'fixed',
             'discount_value' => 100000, 'min_order_value' => 500000, 'max_discount_amount' => '',
             'start_at' => now()->format('Y-m-d\TH:i'), 'end_at' => now()->addDays(6)->format('Y-m-d\TH:i'),
             'usage_limit' => 60, 'status' => 'inactive',
         ])->assertRedirect('/admin/vouchers');
         $this->assertDatabaseHas('vouchers', ['voucher_id' => $voucherId, 'discount_type' => 'fixed', 'status' => 'inactive']);
-        $this->delete('/admin/vouchers/' . $voucherId)->assertRedirect('/admin/vouchers');
+        $this->delete('/admin/vouchers/'.$voucherId)->assertRedirect('/admin/vouchers');
         $this->assertDatabaseMissing('vouchers', ['voucher_id' => $voucherId]);
     }
 
     public function test_admin_can_moderate_reviews(): void
     {
         DB::table('users')->insert([
-            ['name' => 'Admin E-Tech', 'email' => 'reviews-admin@example.com', 'password_hash' => Hash::make('StrongPass123'), 'role' => 'admin', 'status' => 'active', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Admin K-Tech', 'email' => 'reviews-admin@example.com', 'password_hash' => Hash::make('StrongPass123'), 'role' => 'admin', 'status' => 'active', 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'Nguyễn An', 'email' => 'reviewer@example.com', 'password_hash' => Hash::make('StrongPass123'), 'role' => 'customer', 'status' => 'active', 'created_at' => now(), 'updated_at' => now()],
         ]);
         $admin = User::query()->where('email', 'reviews-admin@example.com')->first();
@@ -659,9 +673,9 @@ class ExampleTest extends TestCase
         $reviewId = (int) DB::table('reviews')->value('review_id');
 
         $this->get('/admin/reviews')->assertOk()->assertSee('Sản phẩm tốt.');
-        $this->patch('/admin/reviews/' . $reviewId . '/status', ['status' => 'approved'])->assertRedirect('/admin/reviews');
+        $this->patch('/admin/reviews/'.$reviewId.'/status', ['status' => 'approved'])->assertRedirect('/admin/reviews');
         $this->assertDatabaseHas('reviews', ['review_id' => $reviewId, 'status' => 'approved']);
-        $this->patch('/admin/reviews/' . $reviewId . '/status', ['status' => 'rejected'])->assertRedirect('/admin/reviews');
+        $this->patch('/admin/reviews/'.$reviewId.'/status', ['status' => 'rejected'])->assertRedirect('/admin/reviews');
         $this->assertDatabaseHas('reviews', ['review_id' => $reviewId, 'status' => 'rejected']);
     }
 
@@ -687,7 +701,7 @@ class ExampleTest extends TestCase
     public function test_login_and_logout_use_the_existing_password_hash(): void
     {
         DB::table('users')->insert([
-            'name' => 'Khách E-Tech',
+            'name' => 'Khách K-Tech',
             'email' => 'customer@example.com',
             'password_hash' => Hash::make('StrongPass123'),
             'role' => 'customer',
@@ -702,7 +716,7 @@ class ExampleTest extends TestCase
         ])->assertRedirect('/');
 
         $this->assertAuthenticated();
-        $this->get('/')->assertOk()->assertSee('Khách E-Tech')->assertSee('Đăng xuất');
+        $this->get('/')->assertOk()->assertSee('Khách K-Tech')->assertSee('Đăng xuất');
 
         $this->post('/dang-xuat')->assertRedirect('/');
         $this->assertGuest();
@@ -736,7 +750,7 @@ class ExampleTest extends TestCase
             'brand_id' => 1,
             'product_name' => $name,
             'slug' => $slug,
-            'sku' => 'SKU-' . strtoupper(str_replace('-', '-', $slug)),
+            'sku' => 'SKU-'.strtoupper(str_replace('-', '-', $slug)),
             'description' => 'Điện thoại chính hãng.',
             'price' => $price,
             'old_price' => $price + 1000000,

@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', $editing ? 'Sửa voucher | E-Tech' : 'Tạo voucher | E-Tech')
+@section('title', $editing ? 'Sửa voucher | K-Tech' : 'Tạo voucher | K-Tech')
 @section('page-title', $editing ? 'Sửa voucher' : 'Tạo voucher')
 
 @section('content')

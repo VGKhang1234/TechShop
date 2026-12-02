@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Quản trị E-Tech')</title>
+    <title>@yield('title', 'Quản trị K-Tech')</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/k-tech-logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +16,7 @@
 <body>
 <div class="admin-shell">
     <aside class="sidebar" id="sidebar">
-        <a class="brand" href="{{ route('admin.dashboard') }}"><span class="brand-mark">ϟ</span><span>E-Tech <small>ADMIN</small></span></a>
+        <a class="brand" href="{{ route('admin.dashboard') }}"><img class="brand-mark" src="{{ asset('img/k-tech-logo.png') }}" alt=""><span>K-Tech <small>ADMIN</small></span></a>
         <div class="sidebar-label">QUẢN TRỊ CỬA HÀNG</div>
         <nav class="side-nav" aria-label="Điều hướng quản trị">
             <a class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><span>▦</span>Tổng quan</a>

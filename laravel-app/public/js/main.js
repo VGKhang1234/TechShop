@@ -1,5 +1,5 @@
 /* ==========================================================================
-   E-Tech Technology Store - Main JavaScript File
+   K-Tech Technology Store - Main JavaScript File
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {

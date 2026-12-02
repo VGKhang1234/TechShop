@@ -5,7 +5,7 @@
 @section('content')
 <div class="auth-layout">
     <section class="auth-form-panel">
-        <div class="auth-kicker">Thành viên E-Tech</div>
+        <div class="auth-kicker">Thành viên K-Tech</div>
         <h1>Tạo tài khoản mới</h1>
         <p class="auth-intro">Đăng ký miễn phí để nhận ưu đãi và mua sắm thuận tiện hơn.</p>
         <form class="auth-form" id="registerForm" action="{{ route('register.store') }}" method="post">
@@ -20,6 +20,6 @@
             <div class="auth-form-row"><span>Đã có tài khoản?</span><a href="{{ route('login') }}" class="auth-link">Đăng nhập ngay</a></div>
         </form>
     </section>
-    <aside class="auth-side"><h2>Ưu đãi dành riêng cho thành viên mới.</h2><p>Chỉ vài bước đơn giản để bắt đầu hành trình mua sắm thiết bị công nghệ cùng E-Tech.</p><div class="auth-benefits"><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Lưu sản phẩm yêu thích để xem lại</span></div><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Theo dõi đơn hàng thuận tiện</span></div><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Mua sắm cùng tài khoản E-Tech</span></div></div></aside>
+    <aside class="auth-side"><h2>Ưu đãi dành riêng cho thành viên mới.</h2><p>Chỉ vài bước đơn giản để bắt đầu hành trình mua sắm thiết bị công nghệ cùng K-Tech.</p><div class="auth-benefits"><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Lưu sản phẩm yêu thích để xem lại</span></div><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Theo dõi đơn hàng thuận tiện</span></div><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Mua sắm cùng tài khoản K-Tech</span></div></div></aside>
 </div>
 @endsection

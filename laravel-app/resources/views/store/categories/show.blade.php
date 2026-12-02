@@ -1,12 +1,12 @@
 @extends('layouts.store')
 
-@section('title', $category->category_name . ' | E-Tech')
+@section('title', $category->category_name . ' | K-Tech')
 
 @section('content')
 <main class="container store-category-page">
     <nav class="catalog-breadcrumb" aria-label="Đường dẫn"><a href="{{ route('home') }}">Trang chủ</a><span class="crumb-sep">/</span><span class="crumb-current">{{ $category->category_name }}</span></nav>
     <section class="category-hero">
-        <div class="category-hero-info"><span class="category-hero-badge">E-Tech · Hàng chính hãng</span><h1 class="category-hero-title">{{ $category->category_name }}</h1><p class="category-hero-desc">{{ $category->description ?: 'Khám phá sản phẩm công nghệ được tuyển chọn tại E-Tech.' }}</p></div>
+        <div class="category-hero-info"><span class="category-hero-badge">K-Tech · Hàng chính hãng</span><h1 class="category-hero-title">{{ $category->category_name }}</h1><p class="category-hero-desc">{{ $category->description ?: 'Khám phá sản phẩm công nghệ được tuyển chọn tại K-Tech.' }}</p></div>
         <div class="category-hero-icon" aria-hidden="true">⌕</div>
     </section>
 

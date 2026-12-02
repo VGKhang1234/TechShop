@@ -1,5 +1,5 @@
 /* ==========================================================================
-   E-Tech Technology Store - Pure CSS Stylesheet
+   K-Tech Technology Store - Pure CSS Stylesheet
    ========================================================================== */
 
 /* 1. CSS VARIABLES & RESET */
@@ -136,13 +136,12 @@ button, input, select {
 .logo-icon {
     width: 42px;
     height: 42px;
-    background-color: #0F172A;
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent-yellow);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
 }
 
 .logo-icon svg {
@@ -297,8 +296,10 @@ button, input, select {
 
 .nav-links {
     display: flex;
+    flex: 1;
     align-items: center;
-    gap: 32px;
+    justify-content: space-between;
+    margin-right: 32px;
 }
 
 .nav-links a {
@@ -350,9 +351,25 @@ button, input, select {
 /* 3. HERO SECTION (SMART WATCH / BEATS PROMO) */
 .hero-section {
     background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
-    padding: 60px 0 80px 0;
+    padding: 24px 0;
     position: relative;
     overflow: hidden;
+}
+
+.hero-banner {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+}
+
+.hero-banner-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 3;
+    object-fit: cover;
 }
 
 .hero-section::before {
@@ -1770,13 +1787,16 @@ button, input, select {
 
     .nav-links {
         display: none;
+        flex: initial;
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
         background-color: var(--white);
         flex-direction: column;
+        justify-content: initial;
         padding: 20px;
+        margin-right: 0;
         box-shadow: var(--shadow-lg);
     }
 
@@ -2040,7 +2060,7 @@ button, input, select {
 }
 
 /* ==========================================================================
-   CATEGORY PAGES & NAVIGATION STRIP STYLES (MONAMEDIA / E-TECH STYLE)
+   CATEGORY PAGES & NAVIGATION STRIP STYLES (MONAMEDIA / K-TECH STYLE)
    ========================================================================== */
 
 /* 1. TOP ANNOUNCEMENT BAR (RED/ORANGE) */

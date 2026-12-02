@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title') | E-Tech</title>
+    <title>@yield('title') | K-Tech</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/k-tech-logo.png') }}">
     @vite('resources/js/app.js')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +14,8 @@
     <link rel="stylesheet" href="{{ asset('css/store.css') }}">
 </head>
 <body class="auth-page">
-    <header class="auth-header"><div class="container"><a href="{{ route('home') }}" class="logo auth-logo"><span class="logo-icon">⚡</span><span>E-Tech</span></a><a href="{{ route('home') }}" class="auth-home-link">← Về trang chủ</a></div></header>
+    <header class="auth-header"><div class="container"><a href="{{ route('home') }}" class="logo auth-logo"><img class="logo-icon" src="{{ asset('img/k-tech-logo.png') }}" alt=""><span>K-Tech</span></a><a href="{{ route('home') }}" class="auth-home-link">← Về trang chủ</a></div></header>
     <main class="auth-main">@yield('content')</main>
-    <footer class="auth-footer">© {{ date('Y') }} E-Tech Store. Mua sắm công nghệ thật đơn giản.</footer>
+    <footer class="auth-footer">© {{ date('Y') }} K-Tech Store. Mua sắm công nghệ thật đơn giản.</footer>
 </body>
 </html>

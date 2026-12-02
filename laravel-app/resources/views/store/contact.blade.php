@@ -1,13 +1,13 @@
 @extends('layouts.store')
 
-@section('title', 'Liên hệ | E-Tech')
+@section('title', 'Liên hệ | K-Tech')
 
 @section('content')
 <main class="contact-page">
-    <section class="contact-hero"><div class="container"><span class="store-eyebrow">E-TECH LUÔN SẴN SÀNG LẮNG NGHE</span><h1>Liên hệ với chúng tôi</h1><p>Cần tư vấn sản phẩm, hỗ trợ đơn hàng hay muốn góp ý? Hãy gửi thông tin, đội ngũ E-Tech sẽ phản hồi bạn sớm nhất.</p></div></section>
+    <section class="contact-hero"><div class="container"><span class="store-eyebrow">K-TECH LUÔN SẴN SÀNG LẮNG NGHE</span><h1>Liên hệ với chúng tôi</h1><p>Cần tư vấn sản phẩm, hỗ trợ đơn hàng hay muốn góp ý? Hãy gửi thông tin, đội ngũ K-Tech sẽ phản hồi bạn sớm nhất.</p></div></section>
     <section class="container contact-main"><div class="contact-grid">
         <div class="contact-form-card"><h2>Gửi tin nhắn</h2>
-            @if (session('contact_sent'))<div class="contact-success" role="status">Cảm ơn bạn đã liên hệ với E-Tech. Chúng tôi sẽ phản hồi sớm nhất.</div>@endif
+            @if (session('contact_sent'))<div class="contact-success" role="status">Cảm ơn bạn đã liên hệ với K-Tech. Chúng tôi sẽ phản hồi sớm nhất.</div>@endif
             <form class="contact-form" action="{{ route('contact.store') }}" method="post">
                 @csrf
                 <div class="contact-field"><label for="name">Họ và tên *</label><input id="name" name="name" value="{{ old('name') }}" autocomplete="name" maxlength="120" required>@error('name')<small class="contact-error">{{ $message }}</small>@enderror</div>

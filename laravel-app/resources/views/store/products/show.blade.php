@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', $product->product_name . ' | E-Tech')
+@section('title', $product->product_name . ' | K-Tech')
 
 @section('content')
 @php
@@ -25,13 +25,13 @@
                 @endif
             </div>
             <div class="product-summary">
-                <span class="product-eyebrow">{{ $product->brand?->brand_name ?? 'E-TECH' }} · {{ $product->category->category_name }}</span>
+                <span class="product-eyebrow">{{ $product->brand?->brand_name ?? 'K-TECH' }} · {{ $product->category->category_name }}</span>
                 <h1>{{ $product->product_name }}</h1>
                 <div class="rating-line"><span class="stars">★★★★★</span><strong>{{ number_format((float) $product->rating, 1) }}</strong><span>{{ $product->review_count }} đánh giá</span><span class="sku-label">SKU: {{ $product->sku }}</span></div>
-                <p class="product-lead">{{ $product->description ?: 'Sản phẩm chính hãng được phân phối bởi E-Tech, hỗ trợ bảo hành theo chính sách của nhà sản xuất.' }}</p>
+                <p class="product-lead">{{ $product->description ?: 'Sản phẩm chính hãng được phân phối bởi K-Tech, hỗ trợ bảo hành theo chính sách của nhà sản xuất.' }}</p>
                 <div class="price-panel"><span class="sale-price">{{ number_format((float) $product->price, 0, ',', '.') }} đ</span>@if ($discount)<span class="original-price">{{ number_format((float) $product->old_price, 0, ',', '.') }} đ</span><span class="save-tag">Tiết kiệm {{ $discount }}%</span>@endif<small>Đã bao gồm VAT</small></div>
                 <div class="stock-row"><span class="stock-dot"></span><strong>{{ $product->stock_quantity > 0 ? 'Còn hàng' : 'Tạm hết hàng' }}</strong>@if ($product->stock_quantity > 0)<span>·</span><span>Còn {{ $product->stock_quantity }} sản phẩm</span>@endif</div>
-                <div class="service-points"><div><span class="service-point-icon">↝</span><p><strong>Miễn phí giao hàng</strong><br>Cho đơn từ 1.000.000 đ</p></div><div><span class="service-point-icon">↺</span><p><strong>Đổi trả trong 15 ngày</strong><br>Hỗ trợ tận tâm tại E-Tech</p></div></div>
+                <div class="service-points"><div><span class="service-point-icon">↝</span><p><strong>Miễn phí giao hàng</strong><br>Cho đơn từ 1.000.000 đ</p></div><div><span class="service-point-icon">↺</span><p><strong>Đổi trả trong 15 ngày</strong><br>Hỗ trợ tận tâm tại K-Tech</p></div></div>
                 <form action="{{ route('cart.store') }}" method="post" class="product-purchase-form" data-cart-add>
                     @csrf
                     <input type="hidden" name="product_id" value="{{ $product->product_id }}">

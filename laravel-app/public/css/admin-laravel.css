@@ -64,3 +64,13 @@
 .admin-quick-links a span { color: #64748b; font-size: 11px; }
 @media (max-width: 850px) { .admin-dashboard-grid { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .admin-form-grid { grid-template-columns: 1fr; } .admin-form-grid .form-field.full { grid-column: auto; } .admin-form-panel { padding: 18px; } .admin-form-actions { flex-wrap: wrap; } .admin-quick-links { grid-template-columns: 1fr; } }
+.brand-mark {
+    display: block;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}

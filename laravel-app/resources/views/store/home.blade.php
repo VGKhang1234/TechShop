@@ -1,33 +1,18 @@
 @extends('layouts.store')
 
-@section('title', 'E-Tech | Thiết bị công nghệ chính hãng')
+@section('title', 'K-Tech | Thiết bị công nghệ chính hãng')
 
 @section('content')
 <main>
     <section class="hero-section">
         <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <span class="hero-subtitle">KHÁM PHÁ MỚI MẺ</span>
-                    <h1 class="hero-title">Smart Watch</h1>
-                    <p class="hero-desc">Khám phá những thiết bị công nghệ mới, được chọn lọc để kết nối công việc, sức khỏe và giải trí mỗi ngày.</p>
-                    <div class="countdown-container" aria-label="Ưu đãi có thời hạn">
-                        <div class="timer-box"><div class="timer-num" id="timer-days">262</div><div class="timer-label">NGÀY</div></div>
-                        <div class="timer-box"><div class="timer-num" id="timer-hours">17</div><div class="timer-label">GIỜ</div></div>
-                        <div class="timer-box"><div class="timer-num" id="timer-minutes">09</div><div class="timer-label">PHÚT</div></div>
-                        <div class="timer-box"><div class="timer-num" id="timer-seconds">45</div><div class="timer-label">GIÂY</div></div>
-                    </div>
-                    <a href="{{ route('categories.show', ['category' => 'watch']) }}" class="btn-primary"><span>Mua ngay</span><span aria-hidden="true">→</span></a>
-                </div>
-                <div class="hero-media">
-                    <div class="hero-badge"><span class="percent">-20%</span><span class="off">OFF</span></div>
-                    <div class="hero-img-wrapper"><img class="hero-img" src="{{ asset('img/12.png') }}" alt="Đồng hồ thông minh" fetchpriority="high"></div>
-                </div>
-            </div>
+            <a class="hero-banner" href="{{ route('categories.show', ['category' => 'popular']) }}" aria-label="Xem ưu đãi công nghệ">
+                <img class="hero-banner-img" src="{{ asset('img/banner-tgdd-800x300.jpg') }}" alt="Ưu đãi công nghệ, giao trong 1 giờ" fetchpriority="high">
+            </a>
         </div>
     </section>
 
-    <section class="services-section" aria-label="Dịch vụ E-Tech">
+    <section class="services-section" aria-label="Dịch vụ K-Tech">
         <div class="container services-grid">
             <div class="service-card"><div class="service-icon"><span aria-hidden="true">↗</span></div><div><div class="service-title">Miễn phí giao hàng</div><div class="service-sub">Cho đơn từ 1.000.000 đ</div></div></div>
             <div class="service-card"><div class="service-icon"><span aria-hidden="true">♫</span></div><div><div class="service-title">Hỗ trợ tận tâm</div><div class="service-sub">Luôn sẵn sàng tư vấn</div></div></div>
@@ -53,6 +38,24 @@
                 <article class="promo-small-card bg-card-green"><div><div class="pill-green-tag">Theo dõi nhịp sống</div><h3>Apple Smart Watch Pro</h3><p class="price-green">Đồng hành mỗi ngày</p><a href="{{ route('categories.show', ['category' => 'watch']) }}" class="btn-dark"><span>Xem đồng hồ</span><span aria-hidden="true">→</span></a></div><div style="text-align:right;margin-top:-10px"><img src="{{ asset('img/10.png') }}" alt="Đồng hồ thông minh" class="promo-small-img" loading="lazy"></div></article>
                 <article class="promo-small-card bg-card-yellow"><div style="text-align:center;margin-bottom:20px"><img src="{{ asset('img/mirrorless-camera-fujifilm-x-t5-1500x1500.png') }}" alt="Máy ảnh Fujifilm" class="promo-small-img" loading="lazy"></div><div><div class="tag-sub-pink">Ghi lại khoảnh khắc</div><h3>Máy ảnh Fujifilm</h3><a href="{{ route('categories.show', ['category' => 'popular']) }}" class="btn-outline-pink">Khám phá</a></div></article>
             </div>
+        </div>
+    </section>
+
+    <section class="featured-products-section hot-deals-section" aria-labelledby="hotDealsTitle">
+        <div class="container">
+            <div class="featured-header">
+                <div><span class="section-subtitle">ƯU ĐÃI ĐANG ÁP DỤNG</span><h2 class="section-title" id="hotDealsTitle">Hot Deals</h2></div>
+                <a href="{{ route('hot-deals') }}" class="btn-primary"><span>Xem tất cả Hot Deals</span><span aria-hidden="true">→</span></a>
+            </div>
+            @if ($hotDeals->isNotEmpty())
+                <div class="products-catalog-grid store-product-grid home-product-grid">
+                    @foreach ($hotDeals as $product)
+                        <x-product-card :product="$product" />
+                    @endforeach
+                </div>
+            @else
+                <div class="store-empty"><h3>Chưa có Hot Deals</h3><p>Các ưu đãi mới sẽ được cập nhật tại đây.</p></div>
+            @endif
         </div>
     </section>
 
@@ -108,7 +111,7 @@
     <section class="newsletter-section">
         <div class="container newsletter-card">
             <div class="newsletter-media"><img src="{{ asset('img/drone.png') }}" alt="Flycam công nghệ" class="newsletter-drone-img" loading="lazy"></div>
-            <div class="newsletter-content"><h2 class="newsletter-title">Nhận cập nhật mới</h2><p class="newsletter-desc">Theo dõi xu hướng công nghệ và những sản phẩm mới từ E-Tech.</p><a href="{{ route('contact.create') }}" class="btn-primary"><span>Kết nối với E-Tech</span><span aria-hidden="true">→</span></a></div>
+            <div class="newsletter-content"><h2 class="newsletter-title">Nhận cập nhật mới</h2><p class="newsletter-desc">Theo dõi xu hướng công nghệ và những sản phẩm mới từ K-Tech.</p><a href="{{ route('contact.create') }}" class="btn-primary"><span>Kết nối với K-Tech</span><span aria-hidden="true">→</span></a></div>
         </div>
     </section>
 </main>

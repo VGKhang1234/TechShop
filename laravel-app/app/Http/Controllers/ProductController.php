@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -13,6 +14,7 @@ class ProductController extends Controller
     public function home(): View
     {
         $categories = Category::query()->orderBy('category_name')->get();
+        $hotDeals = $this->hotDealProducts()->limit(4)->get();
         $featuredProducts = Product::active()
             ->with(['category', 'brand', 'images'])
             ->orderByDesc('sold_count')
@@ -25,7 +27,15 @@ class ProductController extends Controller
             ->limit(4)
             ->get();
 
-        return view('store.home', compact('categories', 'featuredProducts', 'newProducts'));
+        return view('store.home', compact('categories', 'hotDeals', 'featuredProducts', 'newProducts'));
+    }
+
+    public function hotDeals(): View
+    {
+        $categories = Category::query()->orderBy('category_name')->get();
+        $products = $this->hotDealProducts()->paginate(12);
+
+        return view('store.hot-deals', compact('categories', 'products'));
     }
 
     public function show(Product $product): View
@@ -61,5 +71,14 @@ class ProductController extends Controller
             : Product::active()->orderByDesc('sold_count')->firstOrFail();
 
         return redirect()->route('products.show', $product->slug, 301);
+    }
+
+    private function hotDealProducts(): Builder
+    {
+        return Product::active()
+            ->whereNotNull('old_price')
+            ->whereColumn('old_price', '>', 'price')
+            ->with(['category', 'brand', 'images'])
+            ->orderByDesc('sold_count');
     }
 }

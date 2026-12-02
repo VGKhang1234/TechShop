@@ -1,0 +1,486 @@
+{
+  "info": {
+    "_postman_id": "6a8ba4c8-d27e-49a7-9b28-11bb241b4a30",
+    "name": "K-Tech Store - Web Routes",
+    "description": "Smoke tests and form examples for the current Laravel Blade web routes. This application does not currently expose a REST JSON API. See docs/API.md before sending requests that write data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('HTTP response is successful', function () {",
+          "    pm.expect(pm.response.code).to.be.within(200, 399);",
+          "});",
+          "const html = pm.response.text();",
+          "const token = html.match(/<meta\\s+name=[\"']csrf-token[\"']\\s+content=[\"']([^\"']+)[\"']/i);",
+          "if (token) pm.collectionVariables.set('csrfToken', token[1]);"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "categorySlug",
+      "value": "popular"
+    },
+    {
+      "key": "productSlug",
+      "value": "iphone-15-pro-max-256gb"
+    },
+    {
+      "key": "postSlug",
+      "value": "thiet-bi-dien-tu-thay-doi-cuoc-song"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    },
+    {
+      "key": "cartItemId",
+      "value": "1"
+    },
+    {
+      "key": "csrfToken",
+      "value": ""
+    },
+    {
+      "key": "loginEmail",
+      "value": ""
+    },
+    {
+      "key": "loginPassword",
+      "value": ""
+    },
+    {
+      "key": "registerEmail",
+      "value": "postman-new-user@example.test"
+    },
+    {
+      "key": "registerPassword",
+      "value": "change-this-password"
+    }
+  ],
+  "item": [
+    {
+      "name": "Public pages (read-only)",
+      "item": [
+        {
+          "name": "Home",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": "{{baseUrl}}/"
+          }
+        },
+        {
+          "name": "About",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/gioi-thieu"
+          }
+        },
+        {
+          "name": "Browse category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/danh-muc/{{categorySlug}}?q=&sort=popular&page=1"
+          }
+        },
+        {
+          "name": "Product detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/san-pham/{{productSlug}}"
+          }
+        },
+        {
+          "name": "News list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/tin-tuc"
+          }
+        },
+        {
+          "name": "News detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/tin-tuc/{{postSlug}}"
+          }
+        },
+        {
+          "name": "Contact form (also captures CSRF token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/lien-he"
+          }
+        },
+        {
+          "name": "Login form (also captures CSRF token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/dang-nhap"
+          }
+        },
+        {
+          "name": "Registration form",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/dang-ky"
+          }
+        },
+        {
+          "name": "Cart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/gio-hang"
+          }
+        },
+        {
+          "name": "Robots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/plain"
+              }
+            ],
+            "url": "{{baseUrl}}/robots.txt"
+          }
+        },
+        {
+          "name": "Sitemap",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": "{{baseUrl}}/sitemap.xml"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Session web forms (ghi dữ liệu)",
+      "description": "Các request trong folder này gửi form và có thể tạo hoặc thay đổi dữ liệu. Chỉ chạy trên môi trường thử nghiệm. Gửi GET trang tương ứng trước để lấy CSRF token/session cookie.",
+      "item": [
+        {
+          "name": "Submit login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{loginEmail}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{loginPassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/dang-nhap",
+            "description": "Enter test credentials in collection variables. The Postman cookie jar retains the Laravel session."
+          }
+        },
+        {
+          "name": "Submit registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Postman Test"
+                },
+                {
+                  "key": "email",
+                  "value": "{{registerEmail}}"
+                },
+                {
+                  "key": "phone",
+                  "value": "0900000000"
+                },
+                {
+                  "key": "password",
+                  "value": "{{registerPassword}}"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "{{registerPassword}}"
+                },
+                {
+                  "key": "terms",
+                  "value": "1"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/dang-ky",
+            "description": "Creates a user and logs them in. Set registerEmail to a new, unused email each time."
+          }
+        },
+        {
+          "name": "Submit contact form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Postman Test"
+                },
+                {
+                  "key": "email",
+                  "value": "postman@example.test"
+                },
+                {
+                  "key": "phone",
+                  "value": "0900000000"
+                },
+                {
+                  "key": "subject",
+                  "value": "Postman test"
+                },
+                {
+                  "key": "message",
+                  "value": "Test message from Postman."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/lien-he",
+            "description": "Creates a contact_messages record."
+          }
+        },
+        {
+          "name": "Add item to cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "product_id",
+                  "value": "{{productId}}"
+                },
+                {
+                  "key": "quantity",
+                  "value": "1"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/gio-hang/items",
+            "description": "Adds a product to the current session cart. Set productId to an existing product_id."
+          }
+        },
+        {
+          "name": "Update cart item quantity",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "quantity",
+                  "value": "2"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/gio-hang/items/{{cartItemId}}",
+            "description": "Changes an existing cart row belonging to the current session. Set cartItemId to a valid cart_item_id."
+          }
+        },
+        {
+          "name": "Remove cart item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/gio-hang/items/{{cartItemId}}",
+            "description": "Deletes a cart row belonging to the current session. Set cartItemId to a valid cart_item_id."
+          }
+        },
+        {
+          "name": "Submit checkout (creates order)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "receiver_name",
+                  "value": "Postman Test"
+                },
+                {
+                  "key": "receiver_phone",
+                  "value": "0900000000"
+                },
+                {
+                  "key": "receiver_email",
+                  "value": "postman@example.test"
+                },
+                {
+                  "key": "shipping_address",
+                  "value": "Test address"
+                },
+                {
+                  "key": "payment_method",
+                  "value": "cod"
+                },
+                {
+                  "key": "voucher_code",
+                  "value": ""
+                },
+                {
+                  "key": "note",
+                  "value": "Postman test order"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/thanh-toan",
+            "description": "Requires a non-empty session cart. Creates an order and payment record, reduces stock, and converts the cart. Use only with test data."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/dang-xuat"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin pages (read-only)",
+      "description": "Requires a logged-in account with role=admin and active status. These requests only render admin pages.",
+      "item": [
+        {
+          "name": "Admin dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin"
+          }
+        },
+        {
+          "name": "Admin products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/products"
+          }
+        },
+        {
+          "name": "Admin categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/categories"
+          }
+        },
+        {
+          "name": "Admin orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/orders"
+          }
+        },
+        {
+          "name": "Admin vouchers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/vouchers"
+          }
+        },
+        {
+          "name": "Admin reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/reviews"
+          }
+        }
+      ]
+    }
+  ]
+}

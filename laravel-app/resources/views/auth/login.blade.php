@@ -7,7 +7,7 @@
     <section class="auth-form-panel">
         <div class="auth-kicker">Chào mừng trở lại</div>
         <h1>Đăng nhập tài khoản</h1>
-        <p class="auth-intro">Đăng nhập để theo dõi đơn hàng và nhận ưu đãi riêng từ E-Tech.</p>
+        <p class="auth-intro">Đăng nhập để theo dõi đơn hàng và nhận ưu đãi riêng từ K-Tech.</p>
         <form class="auth-form" id="loginForm" action="{{ route('login.store') }}" method="post">
             @csrf
             <div class="auth-field"><label for="loginEmail">Địa chỉ email</label><input id="loginEmail" name="email" type="email" value="{{ old('email') }}" autocomplete="email" placeholder="ban@example.com" required>@error('email')<small class="auth-error">{{ $message }}</small>@enderror</div>
@@ -16,6 +16,6 @@
             <button type="submit" class="auth-submit">Đăng nhập</button>
         </form>
     </section>
-    <aside class="auth-side"><h2>Công nghệ tốt hơn, trải nghiệm dễ hơn.</h2><p>Gia nhập cộng đồng E-Tech để khám phá thiết bị mới và quản lý mọi đơn hàng trong một tài khoản.</p><div class="auth-benefits"><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Theo dõi trạng thái đơn hàng nhanh chóng</span></div><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Nhận ưu đãi dành riêng cho thành viên</span></div><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Lưu thông tin mua sắm thuận tiện hơn</span></div></div></aside>
+    <aside class="auth-side"><h2>Công nghệ tốt hơn, trải nghiệm dễ hơn.</h2><p>Gia nhập cộng đồng K-Tech để khám phá thiết bị mới và quản lý mọi đơn hàng trong một tài khoản.</p><div class="auth-benefits"><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Theo dõi trạng thái đơn hàng nhanh chóng</span></div><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Nhận ưu đãi dành riêng cho thành viên</span></div><div class="auth-benefit"><span class="auth-benefit-icon">✓</span><span>Lưu thông tin mua sắm thuận tiện hơn</span></div></div></aside>
 </div>
 @endsection

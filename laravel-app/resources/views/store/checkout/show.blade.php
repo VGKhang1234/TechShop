@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'Thanh toán | E-Tech')
+@section('title', 'Thanh toán | K-Tech')
 
 @section('content')
 <main class="store-checkout-page">

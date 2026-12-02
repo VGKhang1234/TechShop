@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'E-Tech | Cửa hàng công nghệ')</title>
+    <title>@yield('title', 'K-Tech | Cửa hàng công nghệ')</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/k-tech-logo.png') }}">
     @vite('resources/js/app.js')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +31,7 @@
     </div>
     <header class="main-header">
         <div class="container">
-            <a href="{{ route('home') }}" class="logo"><span class="logo-icon">⚡</span><span>E-Tech</span></a>
+            <a href="{{ route('home') }}" class="logo"><img class="logo-icon" src="{{ asset('img/k-tech-logo.png') }}" alt=""><span>K-Tech</span></a>
             <form class="header-search" action="{{ route('categories.show', ['category' => $selectedCategorySlug]) }}" method="get" data-category-base="{{ url('/danh-muc') }}">
                 <div class="header-category-picker" data-category-picker>
                     <input type="hidden" name="category" value="{{ $selectedCategorySlug }}">
@@ -90,6 +91,7 @@
                 <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Trang chủ</a>
                 <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Giới thiệu</a>
                 <a href="{{ route('categories.show', ['category' => 'popular']) }}" class="{{ request()->routeIs('categories.show', 'products.show') ? 'active' : '' }}">Sản phẩm</a>
+                <a href="{{ route('hot-deals') }}" class="{{ request()->routeIs('hot-deals') ? 'active' : '' }}">Hot Deals</a>
                 <a href="{{ route('news.index') }}" class="{{ request()->routeIs('news.*') ? 'active' : '' }}">Tin tức</a>
                 <a href="{{ route('contact.create') }}" class="{{ request()->routeIs('contact.*') ? 'active' : '' }}">Liên hệ</a>
             </div>
@@ -112,7 +114,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col-about">
-                    <a href="{{ route('home') }}" class="logo"><span class="logo-icon">⚡</span><span>E-Tech</span></a>
+                    <a href="{{ route('home') }}" class="logo"><img class="logo-icon" src="{{ asset('img/k-tech-logo.png') }}" alt=""><span>K-Tech</span></a>
                     <p class="footer-about-text">Thiết bị công nghệ chính hãng, tư vấn tận tâm và giao hàng toàn quốc.</p>
                 </div>
                 <div><h3 class="footer-col-title">Danh mục</h3><ul class="footer-menu">
@@ -123,7 +125,7 @@
                 <div><h3 class="footer-col-title">Hỗ trợ khách hàng</h3><p>Hotline: 0313728397</p><p>Email: info@themona.global</p><p><a href="{{ route('orders.track') }}">Tra cứu đơn hàng</a></p></div>
                 <div><h3 class="footer-col-title">Thông tin</h3><ul class="footer-menu"><li><a href="{{ route('about') }}">Giới thiệu</a></li><li><a href="{{ route('news.index') }}">Tin tức</a></li><li><a href="{{ route('contact.create') }}">Liên hệ</a></li></ul></div>
             </div>
-            <div class="footer-bottom"><span>© {{ date('Y') }} E-Tech Store</span><span>Chính sách bảo mật | Điều khoản dịch vụ</span></div>
+            <div class="footer-bottom"><span>© {{ date('Y') }} K-Tech Store</span><span>Chính sách bảo mật | Điều khoản dịch vụ</span></div>
         </div>
     </footer>
 </body>

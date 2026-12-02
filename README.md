@@ -1,4 +1,4 @@
-# E-Tech Store
+# K-Tech Store
 
 Website thương mại điện tử bán sản phẩm công nghệ, xây dựng bằng Laravel, PHP, MySQL, Blade và Vite. Ứng dụng có giao diện tiếng Việt, hỗ trợ danh mục sản phẩm, giỏ hàng, đặt hàng, tài khoản khách hàng và khu vực quản trị.
 
@@ -9,6 +9,7 @@ Website thương mại điện tử bán sản phẩm công nghệ, xây dựng 
 - [Yêu cầu](#yêu-cầu)
 - [Cài đặt và chạy](#cài-đặt-và-chạy)
 - [Hướng dẫn sử dụng](#hướng-dẫn-sử-dụng)
+- [Cấu trúc dự án](./PROJECT-STRUCTURE.md)
 - [Database](#database)
 - [Tài liệu route và API](#tài-liệu-route-và-api)
 - [SEO](#seo)
@@ -63,7 +64,7 @@ php artisan key:generate
 Tạo database `etech_store` trong MySQL hoặc phpMyAdmin. Mở `.env` và thiết lập thông tin kết nối của máy:
 
 ```dotenv
-APP_NAME="E-Tech Store"
+APP_NAME="K-Tech Store"
 APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://127.0.0.1:8000
@@ -128,10 +129,16 @@ Truy cập `http://127.0.0.1:8000`. Đăng nhập quản trị tại `http://127
 
 Khi chỉ cần chạy bản tài nguyên đã biên dịch, có thể bỏ qua `npm run dev`; chạy `npm run build` lại sau khi sửa JavaScript/CSS. Với triển khai production, cấu hình web server trỏ document root đến thư mục `public`, đặt `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` thành domain HTTPS thực tế và cấp quyền ghi cho `storage` cùng `bootstrap/cache`.
 
-Cấu Trúc Dự Án
-```
 Mobile Phone shop/
-└── laravel-app/                 # Ứng dụng Laravel chínhPHP cũ, không phải entry point Laravel
+├── README.md
+├── PROJECT-STRUCTURE.md
+├── css/                         # CSS giao diện cũ ở cấp repository
+├── database/                    # Thư mục cũ ở cấp repository
+├── img/                         # Ảnh cũ/ảnh dùng lại; bản Laravel nằm trong public/img
+├── js/                          # JavaScript giao diện cũ ở cấp repository
+├── public/                      # Thư mục cũ ở cấp repository
+├── index.php                    # Dispatcher PHP cũ, không phải entry point Laravel
+└── laravel-app/                 # Ứng dụng Laravel chính
     ├── app/
     │   ├── Http/Controllers/
     │   │   └── Admin/           # Controller cho trang quản trị

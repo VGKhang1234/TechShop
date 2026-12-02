@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'Tra cứu đơn hàng | E-Tech')
+@section('title', 'Tra cứu đơn hàng | K-Tech')
 
 @section('content')
 <main class="order-tracking-page">

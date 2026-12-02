@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'Giỏ hàng | E-Tech')
+@section('title', 'Giỏ hàng | K-Tech')
 
 @section('content')
 <main class="store-cart-page">

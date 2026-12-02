@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Quản lý đánh giá | E-Tech')
+@section('title', 'Quản lý đánh giá | K-Tech')
 @section('page-title', 'Đánh giá')
 
 @section('content')
